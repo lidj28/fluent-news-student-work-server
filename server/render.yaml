@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: fluent-news-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.7
+      - key: TZ
+        value: Asia/Shanghai
+    healthCheckPath: /api/sources
+    autoDeploy: true
